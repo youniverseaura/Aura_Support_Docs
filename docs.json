@@ -119,7 +119,8 @@
               "builder/storage",
               "builder/domains",
               "builder/mail",
-              "builder/mobile-apps"
+              "builder/mobile-apps",
+              "builder/mobile-app-stores"
             ]
           },
           {

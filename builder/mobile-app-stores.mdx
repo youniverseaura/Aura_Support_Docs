@@ -1,0 +1,224 @@
+---
+title: "App Store and Google Play guide"
+description: "What Apple and Google require before your app can be listed: developer accounts and their cost, the keys Aura needs, testing rules, review, fees and updates."
+icon: "store"
+sidebarTitle: "Store accounts and review"
+---
+
+This guide covers the parts of shipping a phone app that happen **at Apple and Google**, outside Aura: the accounts you pay them for, the app records and keys you create there, their testing and review rules, and what they charge. For the buttons on Aura's own screen, see [Mobile apps](/builder/mobile-apps).
+
+<Note>
+  Prices, rules and review times on this page are Apple's and Google's, checked against their published pages in December 2026. They change them without notice, so follow the links for the current terms. Aura does not sell or manage these accounts.
+</Note>
+
+## What Aura does and what you do {#who-does-what}
+
+| Aura does | You do |
+| --- | --- |
+| Builds the Android and iPhone apps, with no Mac needed | Open and pay for your Apple and Google developer accounts |
+| Signs each build with your key so stores accept updates | Create the app record in App Store Connect and Play Console |
+| Uploads signed builds to **TestFlight** and Google Play's **internal testing** track | Upload the very first Google Play bundle by hand (Google's rule) |
+| Keeps the installed app current: it opens your published app, so content changes need no new build | Fill in the store listing, screenshots, privacy and rating answers |
+| Shows build and upload status, logs and errors | Submit for review, answer the reviewers, and press the public release button |
+
+## Before you start {#before-you-start}
+
+You can build an Android test file and an iPhone simulator preview in Aura with no store account. To install on a real iPhone or publish in a store, you need an account with Apple, Google, or both. **Start early** — you can't upload until Apple or Google has approved the account.
+
+| | Apple Developer Program | Google Play developer account |
+| --- | --- | --- |
+| Cost | US$99 per membership year (local price may vary) | US$25, paid once |
+| Paid to | Apple | Google |
+| Needed for | TestFlight installs on iPhones and the App Store | Publishing on Google Play and Play's testing tracks |
+| Not needed for | The iPhone simulator preview | Installing the Android test file on your own phone |
+| Sign up | [developer.apple.com/programs/enroll](https://developer.apple.com/programs/enroll/) | [play.google.com/console/signup](https://play.google.com/console/signup) |
+
+### Apple: individual or organization
+
+- **Individual** (also sole proprietors): an Apple Account with two-factor authentication, in your legal name. Your personal name is shown as the seller on the App Store.
+- **Organization**: a legal entity that can sign contracts with Apple — trade names and DBAs are not accepted — plus a **D-U-N-S Number**, a free nine-digit business identifier from Dun & Bradstreet that Apple uses to verify the company. The organization's name is shown as the seller. Getting a D-U-N-S Number can add days or weeks, so request it first.
+- Apple verifies your identity before the membership starts. Allow a few days.
+- The membership must stay active. If it lapses, your app can be removed from sale until you renew.
+
+### Google: personal or organization
+
+- You need a Google Account and must be at least 18.
+- You choose a **personal** or **organization** account type, pay the one-time fee, and verify your identity. Organizations also need a D-U-N-S Number.
+- **Personal accounts created after November 13, 2023** must run a closed test before they can release publicly. See [Google's closed test](#google-closed-test). Organization accounts skip it.
+
+## App Store (iPhone) {#app-store}
+
+<Steps>
+  <Step title="Join the Apple Developer Program">
+    Enroll at [developer.apple.com/programs/enroll](https://developer.apple.com/programs/enroll/) and wait for Apple to activate the membership.
+  </Step>
+
+  <Step title="Create the app record in App Store Connect">
+    Apple requires you to create each new app yourself. In [App Store Connect](https://appstoreconnect.apple.com/apps) choose **Apps → +  → New App** and enter the name, primary language, **bundle ID** and **SKU** (an ID for your own records; customers never see it).
+
+    <Warning>
+      The bundle ID and SKU can't be changed after the app is created. Use the same bundle ID you save in Aura.
+    </Warning>
+  </Step>
+
+  <Step title="Create an App Store Connect API key">
+    This key lets Aura sign your iPhone build and upload it. Only the **Account Holder** or an **Admin** of your Apple team can create it.
+
+    1. In App Store Connect open **Users and Access → Integrations → Team Keys**.
+    2. If you see **Request Access**, the Account Holder must request API access first and accept Apple's terms.
+    3. Click **Generate API Key** (or **+**), name it, choose **Admin** access, and download the key file.
+
+    Apple lets you download the `.p8` file **only once**. Keep it somewhere safe. The page also shows the **Key ID** next to the key and the **Issuer ID** above the key list.
+  </Step>
+
+  <Step title="Save the key in Aura">
+    In **Settings → Mobile apps → App stores → Connect App Store**, click **Choose key file (.p8)**. When the file still has Apple's name (`AuthKey_KEYID.p8`), Aura fills in the Key ID for you. Add the Issuer ID and bundle ID, then **Save Apple key** and **Connect App Store**.
+  </Step>
+
+  <Step title="Build and send to TestFlight">
+    Click **Build for TestFlight (.ipa)**, then **Send to store** on the finished build. Apple processes the build before it appears in TestFlight.
+  </Step>
+
+  <Step title="Test on iPhones">
+    Install Apple's **TestFlight** app on the iPhone and open your app there. People on your Apple team can test straight away; Apple reviews a build before people outside your team can test it. A TestFlight build expires after 90 days — send a new one to keep testing.
+  </Step>
+
+  <Step title="Complete the listing and submit for review">
+    In App Store Connect, add screenshots and listing text, then complete the four details Apple requires:
+
+    - **App Review information** — contact details, plus a demo sign-in if your app needs an account
+    - **Age rating** — Apple's questions about your content
+    - **App privacy** — what data your app and its services collect, and a privacy policy link
+    - **Pricing and availability** — the price and the countries
+
+    Choose the build, then **Add for Review**.
+  </Step>
+
+  <Step title="Release">
+    Apple emails you the result. If you chose manual release, press release in App Store Connect once approved. If Apple rejects the version, read the message in App Store Connect, paste it into the Builder chat, fix the issue, send a new build and resubmit.
+  </Step>
+</Steps>
+
+### What Apple's reviewers look for {#apple-review}
+
+Apple says it reviews at least 50% of submissions in under 24 hours and 90% in under 48 hours. The most common reasons for rejection are worth checking before you submit:
+
+- **A web page in a wrapper isn't enough (guideline 4.2).** Apple's guidance says "websites served in an iOS app, web content that is not formatted for iOS, and limited web interactions do not make a quality app." Aura's phone apps open your published app inside a native shell, so make the app feel like a phone app: a layout designed for small screens, fast navigation, and phone features that fit it. Ask the AI Builder to "make it work as a mobile app" to add them.
+- **Finished and working (guideline 2.1).** No placeholder screens, broken links or crashes, and give reviewers a working demo account.
+- **Sign-in.** If the app offers Google or other social sign-in, Apple usually expects **Sign in with Apple** or an equivalent option as well.
+- **Privacy.** A privacy policy link, accurate App privacy answers, and a clear reason for each permission the app asks for (camera, location, notifications).
+- **Account deletion.** Apps that let people create an account must let them delete it inside the app.
+- **Payments.** Digital goods and subscriptions sold inside the app must use Apple's In-App Purchase. Physical goods and real-world services use a normal payment provider.
+
+Read the full [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/). Passing your own checks never guarantees approval.
+
+## Google Play (Android) {#google-play}
+
+<Steps>
+  <Step title="Open a Play Console developer account">
+    Sign up at [play.google.com/console/signup](https://play.google.com/console/signup), pay the one-time fee and complete identity verification.
+  </Step>
+
+  <Step title="Create the app in Play Console">
+    Google requires you to create each new app yourself: **Create app**, then name, language, app or game, and free or paid.
+
+    <Warning>
+      An app's **package name** (for example `com.example.app`) can never change on Google Play. A bundle with a different package name is treated as a different app.
+    </Warning>
+  </Step>
+
+  <Step title="Add a signing key in Aura">
+    In **Settings → Mobile apps → App stores → Connect Google Play**, create a new key or upload the key your existing app already uses. Google checks that every release is signed with the same upload key, so **save the key file and passwords** when Aura shows them — they are shown once.
+  </Step>
+
+  <Step title="Build the Play Store bundle and upload it once by hand">
+    Click **Build Android release (.aab)** and **Download** it. In Play Console create a release on a testing track and upload the `.aab`. Google requires an app's first upload to be made by hand. The Android test file (APK) is for your own phone only — Google Play does not accept it.
+  </Step>
+
+  <Step title="Connect Google Play for later uploads">
+    Create a **service account** in Google Cloud, download its JSON key, and invite that service account's email in Play Console under **Users and permissions** with permission to release the app to testing tracks. In Aura click **Choose key file (.json)**, enter the package name and **Connect Google Play**. From then on **Send to store** uploads to the internal testing track.
+  </Step>
+
+  <Step title="Complete the store listing and app content">
+    Fill in the **Main store listing** (descriptions, icon, screenshots, feature graphic) and the **App content** declarations: privacy policy, ads, data safety, content rating and target audience.
+  </Step>
+
+  <Step title="Run the closed test if Google requires it, then release">
+    Promote a tested release to **Production** in Play Console and start the rollout. Google may review it before it reaches people.
+  </Step>
+</Steps>
+
+### Google's closed test for new personal accounts {#google-closed-test}
+
+Personal developer accounts created after November 13, 2023 can't release to production until they have run a closed test with **at least 12 testers opted in continuously for 14 days**. Your app's **Dashboard** in Play Console shows whether this applies to you.
+
+1. In Play Console open **Test and release → Testing → Closed testing**, create a release and upload your `.aab`.
+2. Add at least 12 testers as an email list or Google Group, and roll the release out.
+3. Send testers the opt-in link from the **Testers** tab. Each tester accepts with the Google account on their phone and installs from Google Play. Ask them to stay opted in for the full 14 days.
+4. After 14 days choose **Apply for production** on the Dashboard and answer Google's questions. Google says the review usually takes seven days or less.
+
+An update uploaded during the test doesn't restart the 14 days. See Google's [testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465).
+
+## What the stores charge on sales {#store-fees}
+
+Listing a free app costs nothing beyond the developer account. The stores take a share only of what you sell **through them**:
+
+| | Apple | Google |
+| --- | --- | --- |
+| Reduced rate | 15% on paid apps and In-App Purchases through the [App Store Small Business Program](https://developer.apple.com/app-store/small-business-program/), for developers who earned up to US$1 million in the prior calendar year and developers new to the App Store. You must enroll. | 15% on the first US$1 million earned each year for developers enrolled in Google's 15% tier, and 15% on auto-renewing subscriptions |
+| Above that | Apple's standard commission applies | 30% on earnings above US$1 million a year |
+| Details | [Apple Developer Program](https://developer.apple.com/programs/) | [Google Play service fees](https://support.google.com/googleplay/android-developer/answer/112622) |
+
+Rates differ by region and program. Physical goods and real-world services (a haircut, a delivery, a class in person) are sold with a normal payment provider and are not subject to these fees.
+
+## Releasing updates {#updates}
+
+Aura's phone apps open your published app, so **publishing in Aura updates what people see without a new store release**. You only need a new build and store release when the shell itself changes: the icon, splash screen, app name, permissions or phone features.
+
+- **Version numbers must go up.** Each store rejects a build number it has already seen.
+- **App Store:** create the new version in App Store Connect (**+** next to the platform), send a new build to TestFlight, select it on the version and submit for review.
+- **Google Play:** upload the new bundle to a new release and roll it out.
+- **Keep the app published.** Installed apps load your published app. If you unpublish it or move its domain away from Aura, installed copies stop working.
+- **Keep your keys.** Lose the Android upload key and you must ask Google to reset it before you can update. Lose the Apple `.p8` and you generate a new key in App Store Connect.
+
+## Common questions
+
+<AccordionGroup>
+  <Accordion title="Do I need a Mac or an iPhone?">
+    No Mac is needed to build, sign or upload — Aura's build service does that. You need an iPhone with TestFlight to try the app on a real phone. The unsigned iPhone **Simulator preview** does need a Mac with Xcode.
+  </Accordion>
+
+  <Accordion title="Can I use a free Apple account?">
+    No. TestFlight and the App Store both require a paid Apple Developer Program membership.
+  </Accordion>
+
+  <Accordion title="How long does it all take?">
+    Plan for the slowest parts: Apple's identity check (a few days, longer if you need a D-U-N-S Number), Google's 14-day closed test for new personal accounts plus up to about a week for production access, and each store's review. A realistic first launch is days on the App Store and two to three weeks on Google Play with a new personal account.
+  </Accordion>
+
+  <Accordion title="Can I update an app that's already in a store?">
+    Yes, if the IDs and keys match. On the App Store, use the same Apple team and bundle ID. On Google Play, use the same package name and upload the **existing upload key** under **Use existing key** — a new key is rejected with "signed with the wrong key".
+  </Accordion>
+
+  <Accordion title="Can my app sell subscriptions or digital content?">
+    Yes, but digital goods and subscriptions sold inside a store app must use that store's own in-app purchases, which you set up in App Store Connect and Play Console. Physical goods and real-world services use a normal payment provider.
+  </Accordion>
+
+  <Accordion title="Do I need a store at all?">
+    Not always. If you only want people to add your app to their home screen, ask the AI Builder to make it installable from the browser. That costs nothing and needs no review, but the app isn't listed in a store.
+  </Accordion>
+
+  <Accordion title="Play Console says the version code has already been used">
+    Google already has a bundle with that number. Build a new Play Store bundle in Aura and upload that one.
+  </Accordion>
+
+  <Accordion title="Apple asks the Account Holder to accept a new agreement">
+    Apple blocks keys and uploads until the Account Holder accepts its updated agreement in App Store Connect. Only the Account Holder can do this; then repeat the step that failed.
+  </Accordion>
+</AccordionGroup>
+
+## Next steps
+
+- [Mobile apps](/builder/mobile-apps) — the build, signing and upload screen in Aura.
+- [Publishing](/builder/publish) — the live app your phone app opens.
+- [Domains](/builder/domains) — the Aura-managed domain mobile apps require.

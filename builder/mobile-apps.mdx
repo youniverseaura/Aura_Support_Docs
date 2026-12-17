@@ -22,6 +22,10 @@ Open **Settings → Mobile apps** in your project. This screen turns your publis
   Mobile apps require your app to run on a custom domain that was purchased in or transferred to Aura — pointed domains aren't eligible, even if their nameservers point to Aura. The domain must be on Aura and stay on Aura: if it's moved away, you won't be able to push updates to the app until it's moved back to Aura. This keeps every update path inside the Aura ecosystem, for maximum security. Until the app runs on an eligible domain, the Mobile apps screen is grayed out with a lock.
 </Note>
 
+<Tip>
+  New to the stores? [App Store and Google Play guide](/builder/mobile-app-stores) explains the Apple and Google developer accounts and what they cost, the keys to create, Google's closed test, review rules and store fees.
+</Tip>
+
 ## Jump to a section
 
 Use **Jump to** in Aura or the links below to reach a section. Each section has a book icon linking here. The screen now has direct Android and iPhone build buttons, build and upload history, expandable App stores setup, App name and optional Codemagic settings; there is no separate wizard.
@@ -66,7 +70,7 @@ Use **Jump to** in Aura or the links below to reach a section. Each section has 
 
 ## Which route are you on?
 
-- **Try Android or the iPhone simulator.** Publish the app, then build a debug APK for an Android phone or an unsigned simulator preview for a Mac. Real-iPhone testing uses a signed build through TestFlight. Start at [New build](#new-build).
+- **Try Android or the iPhone simulator.** Publish the app, then build a debug APK for an Android phone or an unsigned simulator preview for a Mac. No Apple or Google account is needed. On a finished Android test file, **Install on phone** shows a code to scan with the phone's camera. Real-iPhone testing uses a signed build through TestFlight. Start at [New build](#new-build).
 - **Get it into a store.** Add a signing key, connect the store, build the store file, send it. Start at [Signing keys](#signing-keys), then [Store connections](#store-connections).
 
 ## How it works
@@ -89,7 +93,7 @@ Use **Jump to** in Aura or the links below to reach a section. Each section has 
 | App Store connected | Aura can upload to TestFlight. | Connect it under [Store connections](#store-connections). |
 | Own Codemagic account (optional) | Your own build account runs the builds instead of the shared queue. | Add an API token under [Signing keys](#signing-keys). |
 
-Test builds need only a published app. Store releases need a signing key and a store connection.
+Test builds need only a published app. Store releases need a signing key and a store connection, plus the store's own developer account: the **Apple Developer Program** (US\$99 a year, paid to Apple) or a \*\*Google Play developer account\*\* (US\$25 once, paid to Google). Each store card under **App stores** shows that cost with a sign-up link, and a four-step list — add the key, connect the store, build the store file, send it — that ticks itself off and highlights your next step. See [Before you start](/builder/mobile-app-stores#before-you-start).
 
 ## New build {#new-build}
 
@@ -114,8 +118,10 @@ Build time is billed by the minute (about 1.5–3 build-service credits per minu
 Each row shows its status: Waiting in line (with your position), Building, Uploading, Store is processing, Ready, Failed, or Cancelled. The small line under the title gives the date, version, file size and how long the file is kept.
 
 - **Download** — grabs the finished file. Download links work for 15 minutes; build files are kept about 30 days.
+- **Install on phone** — on finished Android test files and signed APKs. Shows a QR code; scan it with your Android phone's camera within 15 minutes to download the file, then open it to install. Android may first ask you to allow installs from your browser, because the file doesn't come from Google Play. Google Play itself only accepts the Play Store bundle (AAB).
 - **Log** — opens the full build log, and failed builds show the error plus a log excerpt inline.
 - **Send to store** — available on signed Play Store bundles and App Store builds.
+- **Ask the Builder to fix** — on failed builds that have a log excerpt. Puts the error and the log excerpt into the Builder chat for you to review and send; nothing is sent or charged until you press send.
 - **Cancel** — available while a build is still waiting in line; the credit hold is released. Builds that already started can't be cancelled.
 
 ## Store uploads {#store-uploads}
@@ -150,7 +156,7 @@ Expand **App name** to change the phone label. **Send to stores on publish** is 
 
 The app owner or an admin can upload a key. An existing saved key cannot be overwritten: only the owner can remove it, with the exact app ID confirmation. Uploading goes directly to signing setup, not the AI Builder chat, and does not start a paid build or move your existing app automatically. Your Google Play package name and registered upload key must still match the existing app.
 
-**Apple (App Store Connect key)** — paste your .p8 key contents, Key ID (10 characters), Issuer ID and bundle ID from App Store Connect.
+**Apple (App Store Connect key)** — click **Choose key file (.p8)** or paste the key contents, then enter the Key ID (10 characters), Issuer ID and bundle ID from App Store Connect. When the file keeps Apple's name (`AuthKey_KEYID.p8`), the Key ID is filled in for you. Apple lets you download this file only once. For how to create it, see [Create an App Store Connect API key](/builder/mobile-app-stores#app-store).
 
 **Codemagic (optional)** — connect your own Codemagic account with an API token to skip the shared queue and the one-build-per-hour limit. Codemagic bills you directly.
 
@@ -162,9 +168,9 @@ Expand **Faster builds with your own Codemagic account**. In Codemagic open **Ac
 
 ## Store connections {#store-connections}
 
-**What this is:** the **App stores** section. Google Play and App Store show Connected or Not connected. Expand **Connect Google Play** or **Connect App Store** to enter signing and store details; existing connections use **Manage**. Upload finished signed builds from Builds.
+**What this is:** the **App stores** section. Google Play and App Store each show the developer account you need, your current step (for example "Step 2 of 4") and a ticked list of the four steps. Expand **Connect Google Play** or **Connect App Store** to enter signing and store details; existing connections use **Manage**. Upload finished signed builds from Builds.
 
-**Google Play** — enter your package name (for example `com.example.app`) and paste a Google Play service account key (JSON). If the app isn't found in the Play Console yet, create it there first.
+**Google Play** — enter your package name (for example `com.example.app`) and click **Choose key file (.json)** or paste a Google Play service account key (JSON). If the app isn't found in the Play Console yet, create it there first. The package name can never change on Google Play. Step by step: [Google Play](/builder/mobile-app-stores#google-play).
 
 **App Store** — uses the Apple signing key you saved above, so add that first. The Apple app ID is optional.
 
@@ -195,6 +201,7 @@ Every message on this screen is written out in plain language. What they mean, a
 
 ## Next steps
 
+- [App Store and Google Play guide](/builder/mobile-app-stores) — developer accounts, costs, review rules and store fees.
 - [Publishing](/builder/publish) — get a live address to build against.
 - [Domains](/builder/domains) — put your app on your own web address.
 - [Data and history](/builder/data-history) — snapshots and restores for the app behind your mobile build.
