@@ -68,7 +68,7 @@ Memories are encrypted in your account. View, edit or delete them in **Adaptive 
 
 With **Picks up where you left off** on, Aura keeps your newest **100** encrypted call records. Iris starts with your last two and looks up older saved calls when you refer to them. Call history and learned memories are separate.
 
-In Iris settings, use **View calls** to read a saved transcript or delete one call, or **Forget all** to remove Aura's saved call history. Turning call history off does not by itself turn significant-memory learning off.
+In Iris settings, use **View calls** to read a saved transcript or delete one call, or **Forget all** to remove your saved call history. Both also delete the voice service's recording and transcript of those calls. Turning call history off does not by itself turn significant-memory learning off.
 
 ## Work hands-free
 
@@ -98,7 +98,7 @@ The call window shows elapsed time and confirmed credits used for the current ca
   Iris calls are **not Zero Data Retention**. Nuance Labs powers her conversation and keeps its own transcript copy. Iris's live face uses LemonSlice. A camera, shared screen or browser picture that Iris watches is sent to her voice service, so consider what is visible before sharing it.
 </Warning>
 
-Your Aura memories and saved call records are private to your account and encrypted. Deleting a call in Aura currently removes **Aura's copy only**; it does not request deletion from Nuance. Nuance now offers a conversation-deletion API, but that is not yet connected to Aura's View calls or Forget all buttons.
+Your Aura memories and saved call records are private to your account and encrypted. Deleting a call in **View calls** also deletes Nuance's recording and transcript of it, and **Forget all** deletes every one of your calls at Nuance, including calls Aura never saved. Each call is tied to your account only after Nuance confirms it, so no one else can delete it. If Nuance cannot delete its copy, Aura keeps yours and tells you so you can try again. A call still in progress cannot be deleted until it ends.
 
 ## Common questions
 
